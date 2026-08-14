@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Đơn hàng {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="alert alert-success">
+    <h2>Đặt hàng thành công!</h2>
+    <p>Mã đơn: <strong>{{ order.order_number }}</strong></p>
+    <p>Trạng thái: {{ order.get_status_display }}</p>
+    <p>Phương thức TT: {{ order.get_payment_method_display }}</p>
+</div>
+<table class="table">
+    <thead><tr><th>Sản phẩm</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
+    <tbody>
+    {% for item in order.items.all %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unit_price|floatformat:0 }} đ</td>
+        <td>{{ item.subtotal|floatformat:0 }} đ</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p class="fs-5">Tổng: <strong>{{ order.total_amount|floatformat:0 }} đ</strong></p>
+<a href="{% url 'product_list' %}" class="btn btn-primary">Tiếp tục mua sắm</a>
+{% endblock %}

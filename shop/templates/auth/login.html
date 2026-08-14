@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Đăng nhập{% endblock %}
+{% block content %}
+<h1>Đăng nhập</h1>
+<form method="post" class="col-md-6">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>
+        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" class="form-control" required>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+</form>
+<p class="mt-2">Chưa có tài khoản? <a href="{% url 'register' %}">Đăng ký</a></p>
+{% endblock %}

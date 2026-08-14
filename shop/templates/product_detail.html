@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <img src="{{ product.image_url }}" class="img-fluid rounded" alt="{{ product.name }}">
+    </div>
+    <div class="col-md-7">
+        <h1>{{ product.name }}</h1>
+        <p class="fs-4 text-primary">{{ product.price|floatformat:0 }} đ</p>
+        <p>⭐ {{ product.rating }} · Đã bán: {{ product.sold_quantity }} · Còn: {{ product.stock }}</p>
+        <p>{{ product.description }}</p>
+        {% if product.stock > 0 %}
+        <form method="post" action="{% url 'cart_add' product.pk %}" class="d-flex gap-2 align-items-center">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control w-auto">
+            <button type="submit" class="btn btn-primary">Thêm vào giỏ</button>
+        </form>
+        {% else %}
+        <span class="badge bg-secondary">Hết hàng</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

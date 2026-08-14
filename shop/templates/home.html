@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Trang chủ — Fashion Shop{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-5">Chào mừng đến Fashion Shop</h1>
+    <p class="lead">Cửa hàng thời trang OLTP — dữ liệu giao dịch được ghi vào MySQL theo thời gian thực.</p>
+    <div class="row mt-3">
+        <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>{{ stats.product_count }}</h3><p>Sản phẩm</p></div></div></div>
+        <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>{{ stats.order_count }}</h3><p>Đơn hàng</p></div></div></div>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn btn-primary mt-3">Xem tất cả sản phẩm</a>
+</div>
+
+<h2 class="mb-3">Sản phẩm nổi bật</h2>
+<div class="row">
+    {% for product in hot_products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}" style="height:200px;object-fit:cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.price|floatformat:0 }} đ · Đã bán: {{ product.sold_quantity }} · ⭐ {{ product.rating }}</p>
+                <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Chưa có sản phẩm. Hãy chạy <code>python manage.py seed_data</code>.</p>
+    {% endfor %}
+</div>
+{% endblock %}
