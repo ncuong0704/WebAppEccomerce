@@ -1,31 +1,61 @@
 {% extends 'base.html' %}
-{% block title %}Trang chủ — Fashion Shop{% endblock %}
+{% block title %}Fashion Shop{% endblock %}
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3">
-    <h1 class="display-5">Chào mừng đến Fashion Shop</h1>
-    <p class="lead">Cửa hàng thời trang OLTP — dữ liệu giao dịch được ghi vào MySQL theo thời gian thực.</p>
-    <div class="row mt-3">
-        <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>{{ stats.product_count }}</h3><p>Sản phẩm</p></div></div></div>
-        <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>{{ stats.order_count }}</h3><p>Đơn hàng</p></div></div></div>
+<section class="hero">
+    <div class="hero__media" aria-hidden="true">
+        <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80"
+            alt=""
+            width="1920"
+            height="1280"
+        >
+        <div class="hero__veil"></div>
     </div>
-    <a href="{% url 'product_list' %}" class="btn btn-primary mt-3">Xem tất cả sản phẩm</a>
-</div>
-
-<h2 class="mb-3">Sản phẩm nổi bật</h2>
-<div class="row">
-    {% for product in hot_products %}
-    <div class="col-md-4 mb-4">
-        <div class="card h-100">
-            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}" style="height:200px;object-fit:cover;">
-            <div class="card-body">
-                <h5 class="card-title">{{ product.name }}</h5>
-                <p class="card-text">{{ product.price|floatformat:0 }} đ · Đã bán: {{ product.sold_quantity }} · ⭐ {{ product.rating }}</p>
-                <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
-            </div>
+    <div class="hero__content">
+        <p class="hero__brand">Fashion Shop</p>
+        <p class="hero__lead">Áo, quần, khoác — chất liệu rõ ràng, dáng mặc mỗi ngày. Mua sắm trên hệ thống OLTP ghi đơn vào MySQL theo thời gian thực.</p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{% url 'product_list' %}">Xem lookbook</a>
+            <a class="btn btn--ghost" href="{% url 'product_list' %}?q=áo">Tìm áo</a>
         </div>
     </div>
-    {% empty %}
-    <p>Chưa có sản phẩm. Hãy chạy <code>python manage.py seed_data</code>.</p>
-    {% endfor %}
-</div>
+</section>
+
+<section class="shell">
+    <div class="meta-row">
+        <div class="meta-row__item">
+            <strong>{{ stats.product_count }}</strong>
+            <span>Sản phẩm</span>
+        </div>
+        <div class="meta-row__item">
+            <strong>{{ stats.order_count }}</strong>
+            <span>Đơn hàng</span>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <p class="section-kicker">Bestsellers</p>
+            <h2>Sản phẩm nổi bật</h2>
+        </div>
+        <a href="{% url 'product_list' %}">Tất cả sản phẩm →</a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in hot_products %}
+        <article class="product">
+            <a class="product__media" href="{% url 'product_detail' product.slug %}">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy" width="600" height="800">
+            </a>
+            <div class="product__meta">
+                <h3 class="product__name"><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h3>
+                <p class="product__price">{{ product.price|floatformat:0 }} đ</p>
+            </div>
+            <p class="product__stats">Đã bán {{ product.sold_quantity }} · ★ {{ product.rating }}</p>
+        </article>
+        {% empty %}
+        <p class="empty">Chưa có sản phẩm. Chạy <code>python manage.py seed_data</code>.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

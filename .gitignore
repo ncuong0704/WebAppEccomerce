@@ -10,3 +10,6 @@ test_db.sqlite3
 *.egg-info/
 dist/
 build/
+.codegraph/
+.hallmark/
+.agents/

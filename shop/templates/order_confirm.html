@@ -1,25 +1,38 @@
 {% extends 'base.html' %}
-{% block title %}Đơn hàng {{ order.order_number }}{% endblock %}
+{% block title %}Đơn {{ order.order_number }} — Fashion Shop{% endblock %}
 {% block content %}
-<div class="alert alert-success">
-    <h2>Đặt hàng thành công!</h2>
-    <p>Mã đơn: <strong>{{ order.order_number }}</strong></p>
-    <p>Trạng thái: {{ order.get_status_display }}</p>
-    <p>Phương thức TT: {{ order.get_payment_method_display }}</p>
-</div>
-<table class="table">
-    <thead><tr><th>Sản phẩm</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
-    <tbody>
-    {% for item in order.items.all %}
-    <tr>
-        <td>{{ item.product.name }}</td>
-        <td>{{ item.quantity }}</td>
-        <td>{{ item.unit_price|floatformat:0 }} đ</td>
-        <td>{{ item.subtotal|floatformat:0 }} đ</td>
-    </tr>
-    {% endfor %}
-    </tbody>
-</table>
-<p class="fs-5">Tổng: <strong>{{ order.total_amount|floatformat:0 }} đ</strong></p>
-<a href="{% url 'product_list' %}" class="btn btn-primary">Tiếp tục mua sắm</a>
+<section class="shell">
+    <div class="confirm-banner">
+        <p class="section-kicker">Order confirmed</p>
+        <h1>Đặt hàng thành công</h1>
+        <p>Mã đơn <strong>{{ order.order_number }}</strong></p>
+        <p>
+            <span class="pill">{{ order.get_status_display }}</span>
+            · {{ order.get_payment_method_display }}
+        </p>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>SL</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price|floatformat:0 }} đ</td>
+                <td>{{ item.subtotal|floatformat:0 }} đ</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="total-line">Tổng: {{ order.total_amount|floatformat:0 }} đ</p>
+    <a class="btn btn--primary" href="{% url 'product_list' %}">Tiếp tục mua sắm</a>
+</section>
 {% endblock %}

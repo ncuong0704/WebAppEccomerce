@@ -1,16 +1,19 @@
 {% extends 'base.html' %}
-{% block title %}Đăng ký{% endblock %}
+{% block title %}Đăng ký — Fashion Shop{% endblock %}
 {% block content %}
-<h1>Đăng ký tài khoản</h1>
-<form method="post" class="col-md-6">
-    {% csrf_token %}
-    {% for field in form %}
-    <div class="mb-3">
-        <label class="form-label">{{ field.label }}</label>
-        {{ field }}
-        {% if field.errors %}<div class="text-danger">{{ field.errors }}</div>{% endif %}
-    </div>
-    {% endfor %}
-    <button type="submit" class="btn btn-primary">Đăng ký</button>
-</form>
+<section class="shell shell--narrow">
+    <p class="section-kicker">Account</p>
+    <h1>Đăng ký</h1>
+    <form method="post" class="form-stack">
+        {% csrf_token %}
+        {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}{{ field.errors }}{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn--primary">Tạo tài khoản</button>
+    </form>
+</section>
 {% endblock %}

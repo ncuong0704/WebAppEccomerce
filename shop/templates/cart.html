@@ -1,31 +1,43 @@
 {% extends 'base.html' %}
-{% block title %}Giỏ hàng{% endblock %}
+{% block title %}Giỏ hàng — Fashion Shop{% endblock %}
 {% block content %}
-<h1>Giỏ hàng</h1>
-{% if items %}
-<table class="table">
-    <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead>
-    <tbody>
-    {% for item in items %}
-    <tr>
-        <td>{{ item.product.name }}</td>
-        <td>{{ item.product.price|floatformat:0 }} đ</td>
-        <td>
-            <form method="post" action="{% url 'cart_update' item.product.pk %}" class="d-flex gap-1">
-                {% csrf_token %}
-                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" class="form-control form-control-sm" style="width:70px">
-                <button type="submit" class="btn btn-sm btn-outline-secondary">OK</button>
-            </form>
-        </td>
-        <td>{{ item.subtotal|floatformat:0 }} đ</td>
-        <td><a href="{% url 'cart_remove' item.product.pk %}" class="btn btn-sm btn-danger">Xóa</a></td>
-    </tr>
-    {% endfor %}
-    </tbody>
-</table>
-<p class="fs-5">Tổng cộng: <strong>{{ total|floatformat:0 }} đ</strong></p>
-<a href="{% url 'checkout' %}" class="btn btn-primary btn-lg">Thanh toán</a>
-{% else %}
-<p>Giỏ hàng trống. <a href="{% url 'product_list' %}">Tiếp tục mua sắm</a></p>
-{% endif %}
+<section class="shell">
+    <p class="section-kicker">Bag</p>
+    <h1>Giỏ hàng</h1>
+
+    {% if items %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.price|floatformat:0 }} đ</td>
+                <td>
+                    <form method="post" action="{% url 'cart_update' item.product.pk %}" style="display:flex;gap:0.5rem;align-items:center">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}">
+                        <button type="submit" class="btn btn--ghost btn--sm">OK</button>
+                    </form>
+                </td>
+                <td>{{ item.subtotal|floatformat:0 }} đ</td>
+                <td><a class="btn btn--danger btn--sm" href="{% url 'cart_remove' item.product.pk %}">Xóa</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="total-line">Tổng: {{ total|floatformat:0 }} đ</p>
+    <a class="btn btn--primary" href="{% url 'checkout' %}">Thanh toán</a>
+    {% else %}
+    <p class="empty">Giỏ hàng trống. <a href="{% url 'product_list' %}">Tiếp tục mua sắm</a></p>
+    {% endif %}
+</section>
 {% endblock %}

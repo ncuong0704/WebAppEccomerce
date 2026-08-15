@@ -5,10 +5,10 @@ from .models import Order, CustomerProfile
 
 
 class CheckoutForm(forms.Form):
-    guest_name = forms.CharField(max_length=200, label='Họ và tên', widget=forms.TextInput(attrs={'class': 'form-control'}))
-    guest_email = forms.EmailField(label='Email', widget=forms.EmailInput(attrs={'class': 'form-control'}))
-    guest_phone = forms.CharField(max_length=20, label='Số điện thoại', widget=forms.TextInput(attrs={'class': 'form-control'}))
-    shipping_address = forms.CharField(label='Địa chỉ giao hàng', widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 3}))
+    guest_name = forms.CharField(max_length=200, label='Họ và tên')
+    guest_email = forms.EmailField(label='Email')
+    guest_phone = forms.CharField(max_length=20, label='Số điện thoại')
+    shipping_address = forms.CharField(label='Địa chỉ giao hàng', widget=forms.Textarea(attrs={'rows': 3}))
     payment_method = forms.ChoiceField(
         label='Phương thức thanh toán',
         choices=Order.PAYMENT_CHOICES,
@@ -28,17 +28,11 @@ class CheckoutForm(forms.Form):
 
 
 class RegisterForm(UserCreationForm):
-    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={'class': 'form-control'}))
+    email = forms.EmailField(required=True)
 
     class Meta:
         model = User
         fields = ('username', 'email', 'password1', 'password2')
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            if 'class' not in field.widget.attrs:
-                field.widget.attrs['class'] = 'form-control'
 
     def save(self, commit=True):
         user = super().save(commit=False)

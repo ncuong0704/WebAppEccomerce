@@ -1,34 +1,38 @@
 {% extends 'base.html' %}
-{% block title %}Thanh toán{% endblock %}
+{% block title %}Thanh toán — Fashion Shop{% endblock %}
 {% block content %}
-<h1>Thanh toán</h1>
-<div class="row">
-    <div class="col-md-7">
-        <form method="post">
+<section class="shell">
+    <p class="section-kicker">Checkout</p>
+    <h1>Thanh toán</h1>
+
+    <div class="checkout-layout">
+        <form method="post" class="form-stack">
             {% csrf_token %}
             {% for field in form %}
-            <div class="mb-3">
-                <label class="form-label">{{ field.label }}</label>
+            <div>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
                 {{ field }}
-                {% if field.errors %}<div class="text-danger">{{ field.errors }}</div>{% endif %}
+                {% if field.errors %}{{ field.errors }}{% endif %}
             </div>
             {% endfor %}
-            <button type="submit" class="btn btn-primary btn-lg">Đặt hàng</button>
+            <button type="submit" class="btn btn--primary">Đặt hàng</button>
         </form>
+
+        <aside class="summary-panel">
+            <h3>Đơn hàng</h3>
+            <ul class="summary-list">
+                {% for item in items %}
+                <li>
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>{{ item.subtotal|floatformat:0 }} đ</span>
+                </li>
+                {% endfor %}
+                <li>
+                    <span>Tổng</span>
+                    <span>{{ total|floatformat:0 }} đ</span>
+                </li>
+            </ul>
+        </aside>
     </div>
-    <div class="col-md-5">
-        <h5>Đơn hàng</h5>
-        <ul class="list-group">
-            {% for item in items %}
-            <li class="list-group-item d-flex justify-content-between">
-                <span>{{ item.product.name }} x{{ item.quantity }}</span>
-                <span>{{ item.subtotal|floatformat:0 }} đ</span>
-            </li>
-            {% endfor %}
-            <li class="list-group-item d-flex justify-content-between fw-bold">
-                <span>Tổng</span><span>{{ total|floatformat:0 }} đ</span>
-            </li>
-        </ul>
-    </div>
-</div>
+</section>
 {% endblock %}

@@ -1,24 +1,33 @@
 {% extends 'base.html' %}
-{% block title %}{{ product.name }}{% endblock %}
+{% block title %}{{ product.name }} — Fashion Shop{% endblock %}
 {% block content %}
-<div class="row">
-    <div class="col-md-5">
-        <img src="{{ product.image_url }}" class="img-fluid rounded" alt="{{ product.name }}">
+<section class="shell">
+    <div class="detail">
+        <div class="detail__media">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" width="900" height="1125">
+        </div>
+        <div>
+            <p class="section-kicker">{{ product.category.name }}</p>
+            <h1>{{ product.name }}</h1>
+            <p class="detail__price">{{ product.price|floatformat:0 }} đ</p>
+            <div class="detail__facts">
+                <span>★ {{ product.rating }}</span>
+                <span>Đã bán {{ product.sold_quantity }}</span>
+                <span>Còn {{ product.stock }}</span>
+            </div>
+            <p>{{ product.description }}</p>
+            {% if product.stock > 0 %}
+            <form method="post" action="{% url 'cart_add' product.pk %}" class="qty-form">
+                {% csrf_token %}
+                <label class="visually-hidden" for="qty">Số lượng</label>
+                <input id="qty" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+                <button type="submit" class="btn btn--primary">Thêm vào giỏ</button>
+            </form>
+            {% else %}
+            <span class="pill">Hết hàng</span>
+            {% endif %}
+        </div>
     </div>
-    <div class="col-md-7">
-        <h1>{{ product.name }}</h1>
-        <p class="fs-4 text-primary">{{ product.price|floatformat:0 }} đ</p>
-        <p>⭐ {{ product.rating }} · Đã bán: {{ product.sold_quantity }} · Còn: {{ product.stock }}</p>
-        <p>{{ product.description }}</p>
-        {% if product.stock > 0 %}
-        <form method="post" action="{% url 'cart_add' product.pk %}" class="d-flex gap-2 align-items-center">
-            {% csrf_token %}
-            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control w-auto">
-            <button type="submit" class="btn btn-primary">Thêm vào giỏ</button>
-        </form>
-        {% else %}
-        <span class="badge bg-secondary">Hết hàng</span>
-        {% endif %}
-    </div>
-</div>
+</section>
+<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 {% endblock %}
