@@ -1,6 +1,7 @@
 from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
+from django.utils.text import slugify
 from shop.models import Category, Product, CustomerProfile, Order, OrderItem
 
 
@@ -47,8 +48,8 @@ class Command(BaseCommand):
 
         self.stdout.write('Seeding products...')
         for name, cat_slug, price, rating, stock in PRODUCTS:
-            slug = name.lower().replace(' ', '-')
-            Product.objects.get_or_create(
+            slug = slugify(name)
+            Product.objects.update_or_create(
                 slug=slug,
                 defaults={
                     'category': cats[cat_slug],
